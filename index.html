@@ -32,19 +32,21 @@ fetch('plots.geojson')
 .then(data => {
 
 L.geoJSON(data, {
-
-onEachFeature: function(feature, layer){
-
-var popup =
-"<b>Plot:</b> " + feature.properties.plot_no +
-"<br><b>Size:</b> " + feature.properties.size +
-"<br><b>Price:</b> KSh " + feature.properties.price +
-"<br><b>Status:</b> " + feature.properties.status;
-
-layer.bindPopup(popup);
-
-}
-
+  style: {
+    color: "#3388ff",      // blue border
+    weight: 3,             // thick border
+    opacity: 1,
+    fillColor: "#3388ff",  // blue fill
+    fillOpacity: 0.5       // half see-through
+  },
+  onEachFeature: function(feature, layer){
+    var popup =
+      "<b>Plot:</b> " + (feature.properties.Plot_no || "N/A") +
+      "<br><b>Size:</b> " + (feature.properties.Size || "N/A") +
+      "<br><b>Price:</b> " + (feature.properties.Price || "N/A") +
+      "<br><b>Status:</b> " + (feature.properties.Status || "N/A");
+    layer.bindPopup(popup);
+  }
 }).addTo(map);
 
 });
@@ -52,4 +54,5 @@ layer.bindPopup(popup);
 </script>
 
 </body>
+
 </html>
